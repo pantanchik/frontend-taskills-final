@@ -66,10 +66,6 @@ const news = [
           <RouterLink class="button button--primary" to="/employees"> Найти коллегу </RouterLink>
           <RouterLink class="button button--light" to="/documents"> Каталог документов </RouterLink>
         </div>
-        <div class="hero-note">
-          <span class="hero-note__dot"></span>
-          <span>Всё необходимое — в нескольких кликах</span>
-        </div>
       </div>
 
       <!-- визуальная композиция показывает реальные разделы будущего портала -->
@@ -118,22 +114,14 @@ const news = [
             <strong>Правила внутреннего распорядка</strong>
             <small>Обновлено 09.12.2026</small>
           </div>
-          <span class="document-open">↗</span>
         </div>
 
-        <div class="visual-bubble visual-bubble--top">
+        <div class="visual-bubble">
           <span class="bubble-symbol">✳</span>
         </div>
-        <div class="visual-bubble visual-bubble--bottom">
-          <span class="bubble-check">✓</span>
-          <span><strong>Всё под рукой</strong><small>Рабочие вопросы решаются быстрее</small></span>
-        </div>
       </div>
 
-      <div class="hero-bottomline">
-        <span>ОДНО ПРОСТРАНСТВО — ВСЯ КОМАНДА</span>
-        <span>ОСНОВНЫЕ РАЗДЕЛЫ</span>
-      </div>
+      <div class="hero-bottomline" aria-hidden="true"></div>
     </section>
 
     <section class="sections-section">

@@ -3,7 +3,6 @@
 .home-page {
   width: min(calc(100% - 64px), var(--content-width));
   margin: 0 auto;
-  padding-top: 18px;
 }
 
 .hero {
@@ -14,7 +13,7 @@
   align-items: center;
   gap: 30px;
   overflow: hidden;
-  padding: 58px 8px 70px 10px;
+  padding: var(--space-8) 0;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   background:
     radial-gradient(ellipse at 75% 37%, rgb(213 245 225 / 88%), transparent 37%),
@@ -83,7 +82,7 @@
   gap: 16px;
   padding: 0 22px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   font-size: 12px;
   font-weight: 750;
   transition:
@@ -116,23 +115,6 @@
   &:hover {
     background: #f5fff8;
   }
-}
-
-.hero-note {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 30px;
-  color: #89938d;
-  font-size: 10px;
-}
-
-.hero-note__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-green);
-  box-shadow: 0 0 0 4px rgb(0 201 107 / 12%);
 }
 
 .hero-visual {
@@ -175,15 +157,11 @@
 .preview-card {
   position: absolute;
   border: 1px solid rgb(255 255 255 / 88%);
-  border-radius: 17px;
+  border-radius: var(--radius-md);
   background: rgb(255 255 255 / 94%);
   box-shadow: var(--shadow-floating);
   backdrop-filter: blur(12px);
   transition: transform 220ms ease;
-
-  &:hover {
-    transform: translateY(-4px) rotate(0deg);
-  }
 }
 
 .preview-card--employee {
@@ -234,7 +212,7 @@
   height: 43px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   background: #dff4e6;
   color: var(--color-forest);
   font-size: 12px;
@@ -306,7 +284,7 @@
   display: grid;
   height: 29px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 .calendar-dates .date-active {
   background: var(--color-forest);
@@ -349,7 +327,7 @@
   height: 48px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: #e4f6e9;
   color: #159456;
   font-size: 10px;
@@ -393,29 +371,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  top: 3%;
+  right: 8%;
+  width: 68px;
+  height: 68px;
+
   border: 7px solid rgb(255 255 255 / 85%);
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 12px 30px rgb(22 43 29 / 10%);
 }
-
-.visual-bubble--top {
-  top: 3%;
-  right: 8%;
-  width: 68px;
-  height: 68px;
-}
 .bubble-symbol {
   color: var(--color-green);
   font-size: 29px;
-}
-.visual-bubble--bottom {
-  bottom: 0;
-  left: 0;
-  gap: 11px;
-  min-height: 65px;
-  padding: 7px 17px 7px 8px;
-  border-radius: var(--radius-pill);
 }
 .bubble-check {
   display: grid;
@@ -428,37 +397,15 @@
   font-size: 20px;
   font-weight: 800;
 }
-.visual-bubble--bottom strong {
-  display: block;
-  color: var(--color-forest);
-  font-size: 10px;
-}
-.visual-bubble--bottom small {
-  display: block;
-  margin-top: 2px;
-  color: #829087;
-  font-size: 8px;
-}
 
 .hero-bottomline {
-  position: absolute;
-  right: 8px;
-  bottom: 0;
-  left: 8px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 15px 0;
-  border-top: 1px solid #dfe5e0;
-  color: #9aa39d;
-  font-size: 8px;
-  font-weight: 750;
-  letter-spacing: 0.12em;
+  grid-column: span 2;
+  border-top: 2px solid #dfe5e0;
 }
 
 .sections-section,
 .news-section {
-  padding: 80px 10px 0;
+  padding: var(--space-8) 0;
 }
 
 .section-heading,
@@ -497,7 +444,7 @@
   flex-direction: column;
   padding: 21px;
   border: 1px solid #e3e9e4;
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   background: #ffffff;
   transition:
     transform 180ms ease,
@@ -525,7 +472,7 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border-radius: 13px;
+  border-radius: var(--radius-sm);
   background: #e7f7ed;
   color: #07864b;
 }
@@ -562,9 +509,6 @@
   font-size: 16px;
 }
 
-.news-section {
-  padding-bottom: 15px;
-}
 .news-heading {
   align-items: center;
 }
@@ -712,7 +656,7 @@
     width: 78%;
     padding: 11px;
   }
-  .visual-bubble--top {
+  .visual-bubble {
     top: 1%;
     right: 3%;
     width: 54px;
@@ -722,19 +666,9 @@
   .bubble-symbol {
     font-size: 22px;
   }
-  .visual-bubble--bottom {
-    min-height: 53px;
-    padding-right: 12px;
-  }
   .bubble-check {
     width: 35px;
     height: 35px;
-  }
-  .visual-bubble--bottom strong {
-    font-size: 9px;
-  }
-  .visual-bubble--bottom small {
-    font-size: 7px;
   }
   .hero-bottomline {
     font-size: 7px;
