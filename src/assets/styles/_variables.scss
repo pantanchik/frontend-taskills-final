@@ -1,8 +1,7 @@
 // базовые значения дизайн-системы портала
-$breakpoint-wide: 1200px;
-$breakpoint-tablet: 900px;
-$breakpoint-mobile: 640px;
-$breakpoint-small: 420px;
+$tablet: 1024px;
+$mobile: 768px;
+$small-mobile: 480px;
 
 :root {
   --color-forest: #073b18;

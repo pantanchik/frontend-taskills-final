@@ -59,19 +59,3 @@
   color: var(--color-green-hover);
   font-size: 23px;
 }
-
-@media (max-width: $breakpoint-mobile) {
-  .section-page {
-    width: calc(100% - 28px);
-    min-height: 540px;
-    padding: 55px 2px 75px;
-  }
-  .section-placeholder {
-    margin-top: 38px;
-    padding: 27px;
-  }
-  .section-placeholder h2 {
-    max-width: 250px;
-    font-size: 21px;
-  }
-}

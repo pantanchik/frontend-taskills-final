@@ -1,9 +1,13 @@
 @use './variables' as *;
 
+// основной контейнер
+
 .home-page {
   width: min(calc(100% - 64px), var(--content-width));
   margin: 0 auto;
 }
+
+// первый экран
 
 .hero {
   position: relative;
@@ -24,6 +28,7 @@
   position: relative;
   z-index: 2;
   max-width: 620px;
+  min-width: 0;
   padding-left: clamp(0px, 1.5vw, 24px);
 }
 
@@ -93,6 +98,7 @@
   &:hover {
     transform: translateY(-2px);
   }
+
   &:active {
     transform: translateY(1px) scale(0.99);
   }
@@ -100,7 +106,7 @@
 
 .button--primary {
   background: var(--color-forest-deep);
-  color: #ffffff;
+  color: #fff;
 
   &:hover {
     background: var(--color-forest);
@@ -109,7 +115,7 @@
 }
 
 .button--light {
-  background: #ffffff;
+  background: #fff;
   color: var(--color-forest);
 
   &:hover {
@@ -117,8 +123,12 @@
   }
 }
 
+// декоративная композиция
+
 .hero-visual {
   position: relative;
+  width: 100%;
+  min-width: 0;
   min-height: 475px;
   isolation: isolate;
 }
@@ -146,6 +156,7 @@
     width: 420px;
     height: 420px;
   }
+
   &--two {
     top: 12%;
     right: 11%;
@@ -198,6 +209,7 @@
     color: var(--color-forest);
     font-size: 13px;
   }
+
   span:not(.online-dot) {
     display: block;
     margin-top: 3px;
@@ -262,38 +274,44 @@
   font-size: 8px;
   letter-spacing: 0.05em;
 }
+
 .calendar-days,
 .calendar-dates {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   text-align: center;
 }
+
 .calendar-days {
   margin-top: 20px;
   color: #9aa49c;
   font-size: 8px;
   font-weight: 750;
 }
+
 .calendar-dates {
   margin-top: 8px;
   color: #45554a;
   font-size: 11px;
+
+  span {
+    display: grid;
+    height: 29px;
+    place-items: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .date-active {
+    background: var(--color-forest);
+    color: #fff;
+  }
+
+  .date-range {
+    background: #e3f7ea;
+    color: var(--color-forest);
+  }
 }
 
-.calendar-dates span {
-  display: grid;
-  height: 29px;
-  place-items: center;
-  border-radius: var(--radius-sm);
-}
-.calendar-dates .date-active {
-  background: var(--color-forest);
-  color: #ffffff;
-}
-.calendar-dates .date-range {
-  background: #e3f7ea;
-  color: var(--color-forest);
-}
 .calendar-legend {
   display: flex;
   align-items: center;
@@ -301,12 +319,13 @@
   margin-top: 12px;
   color: #87928a;
   font-size: 8px;
-}
-.calendar-legend span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-green);
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-green);
+  }
 }
 
 .preview-card--document {
@@ -345,12 +364,14 @@
     font-weight: 800;
     letter-spacing: 0.1em;
   }
+
   strong {
     display: block;
     color: var(--color-forest);
     font-size: 10px;
     line-height: 1.35;
   }
+
   small {
     display: block;
     margin-top: 4px;
@@ -359,49 +380,36 @@
   }
 }
 
-.document-open {
-  margin-left: auto;
-  color: #159456;
-  font-size: 16px;
-}
-
 .visual-bubble {
   position: absolute;
   z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   top: 3%;
   right: 8%;
+  display: flex;
   width: 68px;
   height: 68px;
-
+  align-items: center;
+  justify-content: center;
   border: 7px solid rgb(255 255 255 / 85%);
   border-radius: 50%;
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 12px 30px rgb(22 43 29 / 10%);
 }
+
 .bubble-symbol {
   color: var(--color-green);
   font-size: 29px;
 }
-.bubble-check {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-green);
-  color: var(--color-forest-deep);
-  font-size: 20px;
-  font-weight: 800;
-}
+
+// нижняя линия hero
 
 .hero-bottomline {
-  grid-column: span 2;
+  grid-column: 1 / -1;
+  min-width: 0;
   border-top: 2px solid #dfe5e0;
 }
+
+// разделы портала
 
 .sections-section,
 .news-section {
@@ -422,6 +430,7 @@
     font-weight: 800;
     letter-spacing: -0.065em;
   }
+
   > p {
     max-width: 300px;
     margin: 0;
@@ -440,12 +449,13 @@
 
 .section-card {
   display: flex;
+  min-width: 0;
   min-height: 245px;
   flex-direction: column;
   padding: 21px;
   border: 1px solid #e3e9e4;
   border-radius: var(--radius-md);
-  background: #ffffff;
+  background: #fff;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
@@ -467,6 +477,7 @@
   font-weight: 750;
   letter-spacing: 0.1em;
 }
+
 .section-card__icon {
   display: grid;
   width: 42px;
@@ -475,11 +486,13 @@
   border-radius: var(--radius-sm);
   background: #e7f7ed;
   color: #07864b;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
 }
-.section-card__icon svg {
-  width: 22px;
-  height: 22px;
-}
+
 .section-card h3 {
   margin: 25px 0 8px;
   color: var(--color-forest);
@@ -487,12 +500,14 @@
   font-weight: 750;
   letter-spacing: -0.04em;
 }
+
 .section-card p {
   margin: 0;
   color: #829087;
   font-size: 11px;
   line-height: 1.65;
 }
+
 .section-card__action {
   display: flex;
   align-items: center;
@@ -504,41 +519,45 @@
   font-size: 10px;
   font-weight: 750;
 }
-.section-card__action b {
-  color: var(--color-green-hover);
-  font-size: 16px;
-}
+
+// новости
 
 .news-heading {
   align-items: center;
 }
+
 .news-label {
   color: #89958d;
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 0.12em;
 }
+
 .news-list {
   border-top: 1px solid #dfe5e0;
 }
+
 .news-item {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 30px;
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
   gap: 22px;
   padding: 24px 8px;
   border-bottom: 1px solid #dfe5e0;
 }
+
 .news-item time {
   color: #87948b;
   font-size: 10px;
 }
+
 .news-item__body > span {
   color: #0b9a55;
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
+
 .news-item h3 {
   margin: 6px 0 5px;
   color: var(--color-forest);
@@ -546,17 +565,21 @@
   font-weight: 750;
   letter-spacing: -0.04em;
 }
+
 .news-item p {
   margin: 0;
   color: #87938b;
   font-size: 11px;
 }
 
+// анимация
+
 @keyframes hero-rise {
   from {
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -567,95 +590,106 @@
   animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@media (max-width: $breakpoint-wide) {
-  .hero {
-    min-height: 600px;
-    grid-template-columns: 1fr 0.95fr;
-    gap: 15px;
-  }
-  .hero-copy h1 {
-    font-size: clamp(3rem, 5vw, 4.5rem);
-  }
-  .hero-visual {
-    transform: scale(0.92);
-    transform-origin: center;
-  }
-  .section-card {
-    padding: 17px;
-  }
-}
+// планшеты и небольшие ноутбуки: до 1024px
 
-@media (max-width: $breakpoint-tablet) {
+@media (max-width: $tablet) {
   .home-page {
     width: min(calc(100% - 40px), var(--content-width));
   }
+
   .hero {
     min-height: auto;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding: 55px 8px 65px;
+    padding: 55px 8px 45px;
   }
+
   .hero-copy {
     max-width: 680px;
   }
+
   .hero-copy h1 {
     max-width: 700px;
     font-size: clamp(3.2rem, 8vw, 5.3rem);
   }
+
   .hero-visual {
     width: min(100%, 620px);
     min-height: 440px;
     justify-self: center;
     margin-top: 10px;
-    transform: none;
   }
+
+  .hero-bottomline {
+    grid-column: 1 / -1;
+  }
+
   .section-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .section-card {
+    padding: 19px;
+  }
 }
 
-@media (max-width: $breakpoint-mobile) {
+// мобильные устройства: до 768px
+
+@media (max-width: $mobile) {
   .home-page {
     width: calc(100% - 28px);
   }
+
   .hero {
-    padding: 40px 2px 65px;
+    padding: 40px 2px 45px;
   }
+
   .hero-copy h1 {
     margin: 19px 0 15px;
     font-size: clamp(2.8rem, 12vw, 4.1rem);
   }
+
   .hero-copy > p {
     max-width: 440px;
     font-size: 13px;
   }
+
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
-    max-width: 260px;
+    max-width: 280px;
   }
+
+  .button {
+    width: 100%;
+  }
+
   .hero-visual {
     min-height: 360px;
     margin-top: 22px;
   }
+
   .preview-card--employee {
     top: 8%;
     left: 0;
     width: 72%;
     padding: 13px;
   }
+
   .preview-card--calendar {
     top: 42%;
     right: 0;
     width: 57%;
     padding: 13px;
   }
+
   .preview-card--document {
     right: 7%;
     bottom: 4%;
     width: 78%;
     padding: 11px;
   }
+
   .visual-bubble {
     top: 1%;
     right: 3%;
@@ -663,67 +697,141 @@
     height: 54px;
     border-width: 5px;
   }
+
   .bubble-symbol {
     font-size: 22px;
   }
-  .bubble-check {
-    width: 35px;
-    height: 35px;
-  }
-  .hero-bottomline {
-    font-size: 7px;
-  }
+
   .sections-section,
   .news-section {
-    padding: 58px 2px 0;
+    padding: 48px 2px 0;
   }
+
   .section-heading,
   .news-heading {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
   }
+
   .section-heading > p {
     text-align: left;
   }
+
   .section-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
+
   .section-card {
     min-height: 210px;
   }
+
   .news-item {
-    grid-template-columns: 82px minmax(0, 1fr) 18px;
+    grid-template-columns: 82px minmax(0, 1fr);
     gap: 10px;
     padding: 20px 2px;
   }
+
   .news-item h3 {
     font-size: 14px;
   }
+
   .news-item p {
     font-size: 10px;
+    line-height: 1.6;
   }
+
   .news-label {
     font-size: 8px;
   }
 }
 
-@media (max-width: $breakpoint-small) {
+// маленькие смартфоны: до 480px
+
+@media (max-width: $small-mobile) {
+  .home-page {
+    width: calc(100% - 24px);
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .eyebrow,
+  .section-kicker {
+    font-size: 9px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.5rem, 11.5vw, 3.3rem);
+  }
+
+  .hero-copy > p {
+    font-size: 12px;
+  }
+
   .hero-visual {
-    min-height: 330px;
+    min-height: 320px;
+    margin-top: 15px;
   }
-  .preview-card--calendar {
-    width: 60%;
-  }
+
   .preview-card--employee {
     width: 76%;
+    padding: 11px;
   }
+
+  .preview-card--calendar {
+    top: 43%;
+    width: 61%;
+    padding: 11px;
+  }
+
   .preview-card--document {
     right: 1%;
     width: 84%;
   }
-  .hero-bottomline span:last-child {
-    text-align: right;
+
+  .visual-orbit--one {
+    width: 320px;
+    height: 320px;
+  }
+
+  .visual-orbit--two {
+    width: 230px;
+    height: 230px;
+  }
+
+  .visual-bubble {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bubble-symbol {
+    font-size: 19px;
+  }
+
+  .section-heading h2,
+  .news-heading h2 {
+    font-size: 1.9rem;
+  }
+
+  .section-card {
+    min-height: 195px;
+    padding: 17px;
+  }
+
+  .section-card h3 {
+    margin-top: 19px;
+    font-size: 16px;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .news-item time {
+    font-size: 9px;
   }
 }
