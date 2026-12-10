@@ -601,7 +601,6 @@
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding: 55px 8px 45px;
   }
 
   .hero-copy {
@@ -621,7 +620,7 @@
   }
 
   .hero-bottomline {
-    grid-column: 1 / -1;
+    margin-top: var(--space-8);
   }
 
   .section-grid {
@@ -641,7 +640,7 @@
   }
 
   .hero {
-    padding: 40px 2px 45px;
+    padding: var(--space-8) 0;
   }
 
   .hero-copy h1 {
@@ -667,6 +666,10 @@
   .hero-visual {
     min-height: 360px;
     margin-top: 22px;
+  }
+
+  .visual-orbit--one {
+    display: none;
   }
 
   .preview-card--employee {
@@ -704,7 +707,7 @@
 
   .sections-section,
   .news-section {
-    padding: 48px 2px 0;
+    padding: var(--space-8) 0;
   }
 
   .section-heading,
